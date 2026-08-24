@@ -1,0 +1,349 @@
+.whatIDO {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  position: relative;
+  opacity: 1;
+  height: auto;
+  min-height: 100vh;
+  width: var(--cWidth);
+  max-width: 1920px;
+  margin: auto;
+  padding: 100px 0 120px 0;
+  box-sizing: border-box;
+  z-index: 9;
+}
+
+.what-box {
+  width: 55%;
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  z-index: 9;
+}
+
+.what-box:first-child {
+  width: 45%;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding-left: 20px;
+  /* Was pinned to the top via the parent's align-items: flex-start.
+     Nudged down to roughly line up with the model's elbow height instead.
+     Tune this one value if it needs to sit higher/lower. */
+  margin-top: 38vh;
+}
+
+.what-box h2 {
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 500;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin: 0;
+  color: #ffffff;
+  position: relative;
+  display: inline-block;
+}
+
+.what-box h2::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: var(--accentColor);
+  margin-top: 10px;
+}
+
+.hat-h2 {
+  font-style: italic;
+}
+
+.do-h2 {
+  color: var(--accentColor);
+}
+
+.what-box-in {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  width: 100%;
+  max-width: 680px;
+  margin-left: 0;
+  gap: 20px;
+  position: relative;
+}
+
+/* Static Stacked Cards */
+.what-content {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  padding: 24px 28px;
+  box-sizing: border-box;
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.015);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+  will-change: transform;
+}
+
+/* Subtle Hover Effect */
+.what-content:hover {
+  transform: translateY(-4px);
+  border-color: rgba(200, 191, 255, 0.55);
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: 0 12px 32px -8px rgba(170, 66, 255, 0.2),
+    inset 0 0 20px rgba(200, 191, 255, 0.03);
+}
+
+/* Corner Brackets */
+.what-content::before,
+.what-corner::before,
+.what-content::after,
+.what-corner::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  position: absolute;
+  border: 3px solid #ffffff;
+  opacity: 0.9;
+  transition: border-color 0.3s ease, opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.what-content::before {
+  top: -2px;
+  left: -2px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.what-corner::before {
+  top: -2px;
+  right: -2px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.what-content::after {
+  bottom: -2px;
+  left: -2px;
+  border-top: none;
+  border-right: none;
+}
+
+.what-corner::after {
+  bottom: -2px;
+  right: -2px;
+  border-left: none;
+  border-top: none;
+}
+
+.what-content:hover::before,
+.what-content:hover .what-corner::before,
+.what-content:hover::after,
+.what-content:hover .what-corner::after {
+  border-color: #d29bff;
+  opacity: 1;
+}
+
+/* Card Content Details */
+.what-content-in {
+  position: relative;
+  height: auto;
+  overflow: visible;
+}
+
+.what-content h3 {
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: 1px;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin: 0 0 10px 0;
+  color: #ffffff;
+}
+
+.what-content h4 {
+  font-weight: 400;
+  letter-spacing: 1.2px;
+  margin: 0 0 5px 0;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  font-family: "Geist", sans-serif;
+}
+
+.what-content p {
+  font-size: 13.5px;
+  line-height: 1.55;
+  font-weight: 300;
+  letter-spacing: 0.4px;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0 0 14px 0;
+}
+
+.what-content-in h5 {
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  font-family: "Geist", sans-serif;
+  margin: 0 0 8px 0;
+}
+
+.what-content-flex {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.what-tags {
+  font-size: 12px;
+  font-weight: 400;
+  padding: 3px 9px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  color: rgba(255, 255, 255, 0.88);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.what-tags:hover {
+  background-color: rgba(200, 191, 255, 0.16);
+  border-color: rgba(200, 191, 255, 0.45);
+  color: #ffffff;
+}
+
+/* Responsive Media Queries */
+@media only screen and (max-width: 1400px) {
+  .what-box-in {
+    height: auto;
+    width: 100%;
+    gap: 16px;
+  }
+
+  .what-content {
+    padding: 20px 24px;
+    width: 100%;
+  }
+
+  .what-content h3 {
+    font-size: 20px;
+    line-height: 25px;
+    margin-bottom: 8px;
+  }
+
+  .what-content p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .what-tags {
+    font-size: 11.5px;
+  }
+}
+
+@media only screen and (max-width: 1024px) {
+  .whatIDO {
+    height: auto;
+    padding: 60px 0px 80px 0px;
+  }
+
+  .what-box-in {
+    height: auto;
+    width: 100%;
+    gap: 16px;
+  }
+
+  .what-content {
+    padding: 20px 24px;
+    width: 100%;
+  }
+
+  .what-content p {
+    font-size: 13px;
+  }
+}
+
+@media only screen and (max-width: 900px) {
+  .whatIDO {
+    flex-direction: column;
+  }
+
+  .what-box h2 {
+    margin: 20px 0;
+    font-size: 22px;
+    line-height: 28px;
+    letter-spacing: 4px;
+  }
+
+  .what-box:first-child {
+    justify-content: left;
+    padding-left: 0;
+    width: 100%;
+    /* Stacked layout on mobile — the vh nudge doesn't apply here. */
+    margin-top: 0;
+  }
+
+  .what-box:last-child {
+    height: auto;
+    width: 100%;
+  }
+
+  .what-box {
+    width: 100%;
+    max-width: calc(100% - 50px);
+    margin: auto;
+  }
+
+  .what-box-in {
+    margin-left: 0px;
+    height: auto;
+    gap: 14px;
+  }
+
+  .what-content {
+    padding: 18px 20px;
+  }
+
+  .what-content h3 {
+    font-size: 19px;
+    line-height: 24px;
+  }
+
+  .what-content p {
+    font-size: 12.5px;
+    line-height: 1.48;
+    margin-bottom: 10px;
+  }
+
+  .what-tags {
+    font-size: 11px;
+    padding: 2px 8px;
+  }
+}
+
+@media only screen and (max-width: 550px) {
+  .whatIDO {
+    place-items: inherit;
+    align-items: start;
+    justify-content: left;
+  }
+
+  .what-box {
+    max-width: calc(100% - 25px);
+    margin: 0;
+  }
+
+  .what-content {
+    padding: 16px 18px;
+  }
+}

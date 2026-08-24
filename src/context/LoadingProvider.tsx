@@ -1,0 +1,54 @@
+import {
+  createContext,
+  PropsWithChildren,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
+} from "react";
+import Loading from "../components/Loading";
+
+interface LoadingType {
+  isLoading: boolean;
+  setIsLoading: (state: boolean) => void;
+  setLoading: (percent: number) => void;
+}
+
+export const LoadingContext = createContext<LoadingType | null>(null);
+
+export const LoadingProvider = ({ children }: PropsWithChildren) => {
+  const [isLoading, setIsLoadingState] = useState(true);
+  const [loading, setLoadingState] = useState(0);
+
+  const setIsLoading = useCallback((state: boolean) => {
+    setIsLoadingState(state);
+  }, []);
+
+  const setLoading = useCallback((percent: number) => {
+    setLoadingState(percent);
+  }, []);
+
+  const value = useMemo(
+    () => ({
+      isLoading,
+      setIsLoading,
+      setLoading,
+    }),
+    [isLoading, setIsLoading, setLoading]
+  );
+
+  return (
+    <LoadingContext.Provider value={value}>
+      {isLoading && <Loading percent={loading} />}
+      <main className="main-body">{children}</main>
+    </LoadingContext.Provider>
+  );
+};
+
+export const useLoading = () => {
+  const context = useContext(LoadingContext);
+  if (!context) {
+    throw new Error("useLoading must be used within a LoadingProvider");
+  }
+  return context;
+};
